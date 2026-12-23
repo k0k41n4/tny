@@ -1,0 +1,111 @@
+---
+const email = "kresna.maheswara02@gmail.com";
+const waMessage = encodeURIComponent(
+  "Hi Esa, I saw esa.sorelabs.com and want to discuss building an AI system / landing page for my business."
+);
+const whatsapp = `https://wa.me/6289670202495?text=${waMessage}`;
+---
+
+<section
+  id="contact"
+  class="snap-section mx-auto max-w-4xl border-t border-zinc-900/80 px-6 py-20"
+>
+  <div
+    class="reveal studio-card relative overflow-hidden rounded-3xl border border-emerald-500/30 bg-gradient-to-br from-emerald-950/30 via-zinc-900/70 to-zinc-950 p-8 shadow-2xl sm:p-12"
+  >
+    <!-- Inner glow orb -->
+    <div
+      class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl"
+    ></div>
+
+    <div class="relative z-10">
+      <!-- Availability / Scarcity Badge -->
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-medium text-emerald-300"
+      >
+        <span class="relative flex h-2 w-2">
+          <span
+            class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"
+          ></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+        </span>
+        <span>Open for new builds · Fast turnaround</span>
+      </div>
+
+      <h2
+        class="mt-6 max-w-xl text-3xl font-semibold tracking-tight text-white sm:text-5xl sm:leading-[1.08]"
+      >
+        Stop losing leads.
+        <span
+          class="bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-300 bg-clip-text text-transparent"
+        >
+          Let's ship your system.
+        </span>
+      </h2>
+
+      <p class="mt-4 max-w-lg text-sm leading-relaxed text-zinc-400 sm:text-base">
+        Tell me what you're trying to automate or convert. No bloated retainers,
+        no endless discovery calls—just clean systems built to deliver.
+      </p>
+
+      <!-- Action Buttons -->
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={whatsapp}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-glow inline-flex items-center gap-2 rounded-full bg-emerald-400 px-7 py-3.5 text-sm font-semibold text-zinc-950 transition hover:bg-emerald-300"
+        >
+          <span>Chat on WhatsApp</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a
+          href={`mailto:${email}`}
+          class="inline-flex items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900/70 px-6 py-3.5 text-sm font-medium text-white transition hover:border-emerald-400/50 hover:text-emerald-300"
+        >
+          Email Me
+        </a>
+
+        <button
+          id="cta-copy-email"
+          type="button"
+          class="rounded-full border border-zinc-800 bg-zinc-950/60 px-5 py-3.5 font-mono text-xs text-zinc-400 transition hover:border-zinc-600 hover:text-white"
+        >
+          Copy Email
+        </button>
+      </div>
+
+      <!-- Trust / Zero-Friction Strip -->
+      <div
+        class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-zinc-800/80 pt-5 font-mono text-[11px] text-zinc-500"
+      >
+        <span class="text-zinc-300">✓ Replies under 24h</span>
+        <span class="hidden text-zinc-700 sm:inline">/</span>
+        <span>Async-friendly</span>
+        <span class="hidden text-zinc-700 sm:inline">/</span>
+        <span>Zero monthly bloat</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyBtn = document.getElementById("cta-copy-email");
+  const targetEmail = "kresna.maheswara02@gmail.com";
+
+  copyBtn?.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(targetEmail);
+      const original = copyBtn.textContent;
+      copyBtn.textContent = "✓ Copied!";
+      copyBtn.classList.add("text-emerald-300", "border-emerald-500/40");
+      setTimeout(() => {
+        copyBtn.textContent = original;
+        copyBtn.classList.remove("text-emerald-300", "border-emerald-500/40");
+      }, 1500);
+    } catch {
+      copyBtn.textContent = targetEmail;
+    }
+  });
+</script>

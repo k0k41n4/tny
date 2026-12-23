@@ -1,0 +1,126 @@
+---
+const navLinks = [
+  { label: "Systems", href: "#systems" },
+  { label: "Services", href: "#services" },
+];
+---
+
+<header
+  class="sticky top-0 z-50 border-b border-zinc-900/80 bg-zinc-950/80 backdrop-blur-md"
+>
+  <div class="mx-auto flex max-w-4xl items-center justify-between px-6 py-4">
+    <!-- Brand -->
+    <a
+      href="/"
+      class="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white transition hover:opacity-90"
+    >
+      <!-- Logo SVG Icon -->
+      <svg
+        class="h-5 w-5 shrink-0 rounded-[5px]"
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <rect width="64" height="64" rx="16" fill="#09090b" />
+        <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#27272a" stroke-width="2.5" />
+        <path d="M21 18H41V24H27.5V29H38.5V35H27.5V40H41V46H21V18Z" fill="#f4f4f5" />
+        <circle cx="46" cy="43" r="4.5" fill="#34d399" />
+      </svg>
+      <span>esa<span class="text-zinc-500">.sorelabs</span></span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden items-center gap-6 text-sm text-zinc-400 sm:flex">
+      {
+        navLinks.map((link) => (
+          <a href={link.href} class="transition hover:text-white">
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="#contact"
+        class="rounded-full border border-zinc-800 bg-zinc-900/80 px-4 py-1.5 text-xs font-medium text-zinc-100 transition hover:border-emerald-400/40 hover:bg-zinc-800 hover:text-emerald-300"
+      >
+        Contact
+      </a>
+    </nav>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-label="Toggle menu"
+      aria-expanded="false"
+      class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 text-zinc-300 transition hover:border-zinc-600 hover:text-white sm:hidden"
+    >
+      <svg
+        id="icon-open"
+        class="h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+      <svg
+        id="icon-close"
+        class="hidden h-4 w-4"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+      >
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Nav Drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-zinc-900 bg-zinc-950/95 px-6 pb-5 pt-3 sm:hidden"
+  >
+    <nav class="flex flex-col gap-3 text-sm text-zinc-300">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="mobile-link rounded-lg px-2 py-2 transition hover:bg-zinc-900 hover:text-white"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a
+        href="#contact"
+        class="mobile-link mt-1 rounded-full bg-emerald-400 px-4 py-2.5 text-center font-semibold text-zinc-950 transition hover:bg-emerald-300"
+      >
+        Contact
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById("mobile-menu-btn");
+  const menu = document.getElementById("mobile-menu");
+  const iconOpen = document.getElementById("icon-open");
+  const iconClose = document.getElementById("icon-close");
+  const links = document.querySelectorAll(".mobile-link");
+
+  function toggleMenu(forceClose = false) {
+    const isOpen = !menu?.classList.contains("hidden");
+    const nextState = forceClose ? false : !isOpen;
+
+    menu?.classList.toggle("hidden", !nextState);
+    iconOpen?.classList.toggle("hidden", nextState);
+    iconClose?.classList.toggle("hidden", !nextState);
+    btn?.setAttribute("aria-expanded", String(nextState));
+  }
+
+  btn?.addEventListener("click", () => toggleMenu());
+  links.forEach((link) => link.addEventListener("click", () => toggleMenu(true)));
+</script>

@@ -1,0 +1,118 @@
+---
+const currentYear = new Date().getFullYear();
+
+const ecosystem = [
+  { label: "Esapick", href: "https://esapick.com" },
+  { label: "Sorelabs", href: "https://sorelabs.com" },
+  { label: "ContourBali", href: "https://contourbali.pages.dev" },
+];
+
+const socials = [
+  { label: "GitHub", href: "https://github.com" }, // ganti link GitHub lu
+  { label: "LinkedIn", href: "https://linkedin.com" }, // ganti link LinkedIn lu
+  { label: "Email", href: "mailto:kresna.maheswara02@gmail.com" },
+];
+---
+
+<footer class="relative z-10 border-t border-zinc-900/90 bg-zinc-950/70 backdrop-blur-md">
+  <div class="mx-auto max-w-4xl px-6 py-12">
+    <!-- Top Row -->
+    <div class="flex flex-col justify-between gap-10 sm:flex-row">
+      <!-- Brand & Positioning -->
+      <div class="max-w-xs space-y-3">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-white transition hover:opacity-90"
+        >
+          <svg
+            class="h-5 w-5 shrink-0 rounded-[5px]"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect width="64" height="64" rx="16" fill="#09090b" />
+            <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="#27272a" stroke-width="2.5" />
+            <path d="M21 18H41V24H27.5V29H38.5V35H27.5V40H41V46H21V18Z" fill="#f4f4f5" />
+            <circle cx="46" cy="43" r="4.5" fill="#34d399" />
+          </svg>
+          <span>esa<span class="text-zinc-500">.sorelabs</span></span>
+        </a>
+
+        <p class="text-xs leading-relaxed text-zinc-400">
+          AI Automation Specialist. Building lightweight lead-capture, auto-pitching, and edge-fast systems for businesses.
+        </p>
+
+        <div class="inline-flex items-center gap-2 rounded-full border border-zinc-800/80 bg-zinc-900/50 px-2.5 py-1 font-mono text-[10px] text-zinc-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          <span>Bali, Indonesia · UTC+8</span>
+        </div>
+      </div>
+
+      <!-- Links Columns -->
+      <div class="grid grid-cols-2 gap-10 sm:gap-14">
+        <div class="space-y-3">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+            Ecosystem
+          </p>
+          <ul class="space-y-2 text-xs text-zinc-400">
+            {
+              ecosystem.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 transition hover:text-emerald-300"
+                  >
+                    <span>{item.label}</span>
+                    <span class="text-[10px] text-zinc-600">↗</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <p class="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+            Connect
+          </p>
+          <ul class="space-y-2 text-xs text-zinc-400">
+            {
+              socials.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    class="transition hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="mt-10 flex flex-col items-start justify-between gap-2 border-t border-zinc-900 pt-6 font-mono text-[11px] text-zinc-500 sm:flex-row sm:items-center">
+      <p>
+        © <span id="footer-year">{currentYear}</span> Esa Maheswara
+      </p>
+      <p>
+        Built on the edge · <span class="text-zinc-400">Astro + Cloudflare</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const yearEl = document.getElementById("footer-year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
+</script>

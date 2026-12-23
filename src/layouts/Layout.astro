@@ -1,23 +1,217 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Esa Dev",
+  description = "I build AI systems for businesses. Lightweight lead-capture, auto-pitching, and workflow automation without monthly SaaS bloat.",
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, "https://esa.sorelabs.com");
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth bg-zinc-950 text-zinc-100">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#09090b" />
+	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+
+    <title>{title}</title>
+  </head>
+  <body
+    class="relative flex min-h-screen flex-col bg-zinc-950 text-zinc-100 antialiased selection:bg-emerald-400/20 selection:text-emerald-300"
+  >
+    <!-- Scroll Progress Bar -->
+    <div
+      id="scroll-progress"
+      class="pointer-events-none fixed left-0 top-0 z-[60] h-[2px] w-0 bg-gradient-to-r from-emerald-500 to-emerald-300 transition-[width] duration-75"
+    ></div>
+
+    <!-- Ambient Studio Glow -->
+    <div class="ambient-glow"></div>
+
+    <Header />
+    <main class="relative z-10 flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Floating Quick-Action Trigger (pojok kanan bawah) -->
+    <button
+      id="cmd-trigger"
+      type="button"
+      aria-label="Open Quick Actions"
+      class="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-zinc-800/90 bg-zinc-900/85 px-3.5 py-2 font-mono text-[11px] text-zinc-400 shadow-lg backdrop-blur-md transition hover:border-emerald-400/50 hover:text-emerald-300"
+    >
+      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+      <span class="hidden sm:inline">Quick Menu</span>
+      <kbd class="rounded border border-zinc-700 bg-zinc-950 px-1.5 py-0.5 text-[10px] text-zinc-300">
+        ⌘K
+      </kbd>
+    </button>
+
+    <!-- Command Palette (Ctrl+K / Cmd+K) -->
+    <div
+      id="cmd-palette"
+      class="fixed inset-0 z-[100] hidden items-start justify-center bg-zinc-950/75 px-4 pt-24 backdrop-blur-sm"
+    >
+      <div
+        class="w-full max-w-md overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/95 shadow-2xl"
+      >
+        <div
+          class="flex items-center justify-between border-b border-zinc-800 px-4 py-3"
+        >
+          <span class="font-mono text-xs text-emerald-400">
+            &gt; system.ready<span class="animate-pulse">_</span>
+          </span>
+          <button
+            id="cmd-close"
+            type="button"
+            class="rounded bg-zinc-800 px-2 py-0.5 font-mono text-[10px] text-zinc-400 transition hover:text-white"
+          >
+            ESC
+          </button>
+        </div>
+        <div class="flex flex-col p-2 text-sm">
+          <a
+            href="https://esapick.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg px-3 py-2.5 text-zinc-200 transition hover:bg-zinc-800 hover:text-emerald-300"
+          >
+            → Open Esapick (Auto-Pitch SaaS)
+          </a>
+          <a
+            href="https://sorelabs.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-lg px-3 py-2.5 text-zinc-200 transition hover:bg-zinc-800 hover:text-emerald-300"
+          >
+            → Open Sorelabs Studio
+          </a>
+          <a
+            href="#contact"
+            id="cmd-contact"
+            class="rounded-lg px-3 py-2.5 text-zinc-200 transition hover:bg-zinc-800 hover:text-emerald-300"
+          >
+            → Jump to Contact
+          </a>
+          <button
+            id="cmd-copy-email"
+            type="button"
+            class="rounded-lg px-3 py-2.5 text-left text-zinc-200 transition hover:bg-zinc-800 hover:text-emerald-300"
+          >
+            → Copy Email (hello@sorelabs.com)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 1. Scroll Reveal Observer
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // 2. Top Scroll Progress Bar
+      const progressBar = document.getElementById("scroll-progress");
+      const updateProgress = () => {
+        if (!progressBar) return;
+        const scrollTop = window.scrollY;
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = `${progress}%`;
+      };
+
+      window.addEventListener("scroll", updateProgress, { passive: true });
+      updateProgress();
+
+      // 3. Cursor Spotlight on .studio-card
+      document.querySelectorAll<HTMLElement>(".studio-card").forEach((card) => {
+        card.addEventListener("mousemove", (e: MouseEvent) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+          card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 4. Secret Command Palette (Ctrl+K / Cmd+K + Floating Button)
+      const cmd = document.getElementById("cmd-palette");
+      const cmdTrigger = document.getElementById("cmd-trigger");
+      const cmdClose = document.getElementById("cmd-close");
+      const cmdCopy = document.getElementById("cmd-copy-email");
+      const cmdContact = document.getElementById("cmd-contact");
+
+      const toggleCmd = (show: boolean) => {
+        if (!cmd) return;
+        cmd.classList.toggle("hidden", !show);
+        cmd.classList.toggle("flex", show);
+      };
+
+      window.addEventListener("keydown", (e: KeyboardEvent) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          toggleCmd(cmd?.classList.contains("hidden") ?? false);
+        } else if (e.key === "Escape") {
+          toggleCmd(false);
+        }
+      });
+
+      cmdTrigger?.addEventListener("click", () => toggleCmd(true));
+      cmdClose?.addEventListener("click", () => toggleCmd(false));
+      cmdContact?.addEventListener("click", () => toggleCmd(false));
+      cmd?.addEventListener("click", (e: MouseEvent) => {
+        if (e.target === cmd) toggleCmd(false);
+      });
+
+      cmdCopy?.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText("hello@sorelabs.com");
+          cmdCopy.textContent = "✓ Email copied!";
+          setTimeout(() => {
+            cmdCopy.textContent = "→ Copy Email (hello@sorelabs.com)";
+            toggleCmd(false);
+          }, 900);
+        } catch {
+          cmdCopy.textContent = "hello@sorelabs.com";
+        }
+      });
+    </script>
+  </body>
+</html>

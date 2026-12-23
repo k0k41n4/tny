@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-brand: #34d399;        /* emerald-400 */
+  --color-brand-glow: #10b981;   /* emerald-500 */
+  --color-surface: #09090b;      /* zinc-950 */
+  --color-card: #111113;         /* slightly lifted dark */
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface);
+    color: #f4f4f5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    /* Scroll Snap ala studio (proximity biar nggak kaku di layar pendek/HP) */
+    scroll-snap-type: y proximity;
+  }
+
+  /* Di layar desktop tinggi, bikin snap lebih ngunci */
+  @media (min-width: 768px) and (min-height: 700px) {
+    html {
+      scroll-snap-type: y mandatory;
+    }
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-surface);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(52, 211, 153, 0.12), transparent),
+      linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 100% 100%, 48px 48px, 48px 48px;
+  }
+
+  /* Custom Selection */
+  ::selection {
+    background-color: rgba(52, 211, 153, 0.2);
+    color: #6ee7b7;
+  }
+
+  /* Minimalist Studio Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #09090b;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+}
+
+/* Utility class untuk setiap section biar snap-nya rapi ala slide studio */
+@layer components {
+  .snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .studio-card {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 24, 27, 0.55) 0%,
+      rgba(9, 9, 11, 0.8) 100%
+    );
+    border: 1px solid rgba(63, 63, 70, 0.45);
+    backdrop-filter: blur(8px);
+    transition: border-color 200ms ease, transform 200ms ease, background-color 200ms ease;
+  }
+
+  .studio-card:hover {
+    border-color: rgba(52, 211, 153, 0.45);
+    transform: translateY(-2px);
+  }
+
+  /* === Studio Animations === */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes dotPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  75%, 100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Scroll Reveal (muncul otomatis saat masuk viewport) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  filter: blur(4px);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Stagger delay buat kartu yang jejer */
+.delay-1 { transition-delay: 80ms; }
+.delay-2 { transition-delay: 160ms; }
+.delay-3 { transition-delay: 240ms; }
+.delay-4 { transition-delay: 320ms; }
+
+/* Ambient radial glow bernapas di atas */
+.ambient-glow {
+  pointer-events: none;
+  position: fixed;
+  top: -180px;
+  left: 50%;
+  width: 900px;
+  height: 500px;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.14) 0%, transparent 65%);
+  animation: glowPulse 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+/* Efek shine tipis pas hover tombol/kartu */
+.btn-glow {
+  transition: transform 180ms ease, box-shadow 200ms ease, background-color 200ms ease;
+}
+.btn-glow:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(52, 211, 153, 0.32);
+}
+
+/* Hormati user yang matiin animasi di OS */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+  .ambient-glow {
+    animation: none;
+  }
+}
+
+/* Cursor Spotlight inside .studio-card */
+.studio-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.studio-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 250ms ease;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(52, 211, 153, 0.14),
+    transparent 45%
+  );
+  z-index: 0;
+}
+
+.studio-card:hover::before {
+  opacity: 1;
+}
+
+.studio-card > * {
+  position: relative;
+  z-index: 1;
+}
+}

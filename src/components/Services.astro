@@ -1,0 +1,105 @@
+---
+const services = [
+  {
+    num: "01",
+    tag: "CAPTURE",
+    title: "AI Lead-Capture & Qualification",
+    desc: "Filter incoming prospects automatically before they hit your WhatsApp or inbox—so you only talk to buyers.",
+    outcome: "Only qualified leads get through",
+  },
+  {
+    num: "02",
+    tag: "OUTREACH",
+    title: "Auto-Pitch & Outreach Pipelines",
+    desc: "Automated website audits and personalized B2B pitch generation powered by AI, ready to send at scale.",
+    outcome: "Zero generic copy-paste cold DMs",
+  },
+  {
+    num: "03",
+    tag: "EDGE WEB",
+    title: "Fast Edge Landing Pages",
+    desc: "Sub-second landing pages built with Astro & Tailwind on Cloudflare Pages, engineered specifically for ads and conversions.",
+    outcome: "<1s load time on mobile & desktop",
+  },
+];
+
+const stack = [
+  "Astro",
+  "Tailwind CSS",
+  "Hono.js",
+  "Cloudflare Workers & Pages",
+  "Python",
+  "Gemini API",
+];
+---
+
+<section
+  id="services"
+  class="snap-section mx-auto max-w-4xl border-t border-zinc-900/80 px-6 py-20"
+>
+  <div class="reveal">
+    <p
+      class="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-emerald-400"
+    >
+      <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+      Capabilities
+    </p>
+    <h2
+      class="mt-3 max-w-xl text-2xl font-semibold tracking-tight text-white sm:text-4xl sm:leading-[1.15]"
+    >
+      What I Build.
+      <span class="text-zinc-500"> Lean systems that pay for themselves.</span>
+    </h2>
+  </div>
+
+  <div class="mt-10 grid gap-4 sm:grid-cols-3">
+    {
+      services.map((service, i) => (
+        <article
+          class={`reveal delay-${i + 1} studio-card group flex flex-col justify-between rounded-2xl p-6`}
+        >
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs text-zinc-500">{service.num}</span>
+              <span class="rounded border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium tracking-wider text-emerald-400">
+                {service.tag}
+              </span>
+            </div>
+
+            <h3 class="mt-5 text-base font-semibold text-white transition group-hover:text-emerald-300">
+              {service.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-zinc-400">
+              {service.desc}
+            </p>
+          </div>
+
+          <div class="mt-6 border-t border-zinc-800/80 pt-3">
+            <p class="font-mono text-[11px] text-emerald-400/90">
+              → {service.outcome}
+            </p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- Upgraded Core Stack Strip -->
+  <div
+    class="reveal delay-4 mt-8 rounded-2xl border border-zinc-800/70 bg-zinc-900/30 p-5 backdrop-blur-sm sm:flex sm:items-center sm:justify-between sm:gap-6"
+  >
+    <p class="shrink-0 font-mono text-[11px] uppercase tracking-widest text-zinc-500">
+      Core Stack
+    </p>
+    <div class="mt-3 flex flex-wrap gap-2 sm:mt-0 sm:justify-end">
+      {
+        stack.map((tech) => (
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-zinc-800 bg-zinc-950/80 px-3 py-1 font-mono text-[11px] text-zinc-300 transition hover:border-emerald-400/40 hover:text-emerald-300">
+            <span class="h-1 w-1 rounded-full bg-emerald-400/70" />
+            {tech}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>
